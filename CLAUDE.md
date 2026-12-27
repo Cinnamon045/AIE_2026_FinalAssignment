@@ -12,9 +12,9 @@ Status: no application code, dependencies or tests exist yet.
 
 ## Course
 
-AI Engineering 2026 Autumn, hosted on Quri, an "AI adaptive learning platform". The page requires sign-in; the details below come from a screenshot supplied by the project owner.
+AI Engineering 2026 Autumn, hosted on Quri, an "AI adaptive learning platform". The page requires sign-in; the details below come from screenshots supplied by the project owner.
 
-Lectures (Mondays, 6:00 PM). "..." marks a title cut off in the screenshot; get the full title before showing it in the app.
+Lectures (6:00 PM, Mondays except Lecture 11; October to December 2026, then January 2027). "..." marks a title cut off in the screenshots; get the full title before showing it in the app.
 
 | # | Date | Title |
 |---|---|---|
@@ -27,10 +27,10 @@ Lectures (Mondays, 6:00 PM). "..." marks a title cut off in the screenshot; get 
 | 7 | 11/30 | Cloud Infrastructure, Deployment, and Scaling |
 | 8 | 12/7 | MLOps and Model Lifecycle Management |
 | 9 | 12/14 | Continuous Improvement 1: Data and Prompt Engineering |
-| 10 | not seen | Continuous Improvem... |
-| 11 | not seen | AI Adoption and Imple... |
-| 12 | not seen | Security and Privacy |
-| 13 | not seen | Additional Topics, Cou... |
+| 10 | 12/21 | Continuous Improvement 2: System Design, Latency, and Co... |
+| 11 | 1/12 (Tue) | AI Adoption and Implementation in Practice |
+| 12 | 1/18 | Security and Privacy |
+| 13 | 1/25 | Additional Topics, Course Wrap-Up, and Final Assignment S... |
 
 Use these 13 lectures as the modules of the course map. The skills within each lecture and the prerequisites between them are not known yet: draft them only as proposals for the project owner to confirm.
 
@@ -48,7 +48,7 @@ Never invent course content or requirements. If something is missing, ask. The a
 Quri's course page, as a guide for layout:
 
 - Collapsible left sidebar: logo, "New chat", then "Enrolled courses" with the lectures nested under the course.
-- Centred main area: course title, an "Ask about this course..." box with attach and send buttons, then the lecture schedule as a list of rows (date, time, title).
+- Centred main area: course title, an "Ask about this course..." box with attach and send buttons, then the lecture schedule as a list of rows (date, time, title), with an "Up next" badge on the next lecture.
 - Light, minimal style: white background with a faint dot grid and soft blue and peach gradients, rounded cards, thin borders, black round send button, Noto Sans JP font.
 
 For the open learner system, keep this layout and add mastery status to each lecture row, with a detail view showing the evidence behind it. Do not reuse Quri's name or logo as this project's own branding.

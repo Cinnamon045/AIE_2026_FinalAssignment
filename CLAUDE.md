@@ -10,16 +10,48 @@ An open learner system keeps a model of what each learner knows and shows that m
 
 Status: no application code, dependencies or tests exist yet.
 
-## Course requirements
+## Course
 
-NOT YET CONFIRMED. The course is hosted on Quri, which describes itself as an "AI adaptive learning platform". The course page requires sign-in, so its content must be supplied by the project owner. Before building, fill in:
+AI Engineering 2026 Autumn, hosted on Quri, an "AI adaptive learning platform". The page requires sign-in; the details below come from a screenshot supplied by the project owner.
 
-- Modules, lessons and learning objectives
+Lectures (Mondays, 6:00 PM). "..." marks a title cut off in the screenshot; get the full title before showing it in the app.
+
+| # | Date | Title |
+|---|---|---|
+| 1 | 10/19 | Introduction to AI Engineering and AI-Assisted Coding |
+| 2 | 10/26 | Fundamentals of Foundation Models |
+| 3 | 11/2 | AI Agents |
+| 4 | 11/9 | Model Evaluation and Problem Formulation |
+| 5 | 11/16 | Foundation Models and Data |
+| 6 | 11/23 | External System Integration: Tools, MCP, and A2A / Introducti... |
+| 7 | 11/30 | Cloud Infrastructure, Deployment, and Scaling |
+| 8 | 12/7 | MLOps and Model Lifecycle Management |
+| 9 | 12/14 | Continuous Improvement 1: Data and Prompt Engineering |
+| 10 | not seen | Continuous Improvem... |
+| 11 | not seen | AI Adoption and Imple... |
+| 12 | not seen | Security and Privacy |
+| 13 | not seen | Additional Topics, Cou... |
+
+Use these 13 lectures as the modules of the course map. The skills within each lecture and the prerequisites between them are not known yet: draft them only as proposals for the project owner to confirm.
+
+### Not yet confirmed
+
+- Lecture content and learning objectives
 - Required features and deliverables
 - Required or forbidden tools
 - Grading criteria, deadline and submission method
 
 Never invent course content or requirements. If something is missing, ask. The assignment brief wins over anything below.
+
+## UI reference
+
+Quri's course page, as a guide for layout:
+
+- Collapsible left sidebar: logo, "New chat", then "Enrolled courses" with the lectures nested under the course.
+- Centred main area: course title, an "Ask about this course..." box with attach and send buttons, then the lecture schedule as a list of rows (date, time, title).
+- Light, minimal style: white background with a faint dot grid and soft blue and peach gradients, rounded cards, thin borders, black round send button, Noto Sans JP font.
+
+For the open learner system, keep this layout and add mastery status to each lecture row, with a detail view showing the evidence behind it. Do not reuse Quri's name or logo as this project's own branding.
 
 ## Core features
 

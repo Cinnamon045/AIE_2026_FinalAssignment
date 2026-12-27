@@ -24,6 +24,14 @@ What open-quri already has, to extend rather than rebuild:
 - Quiz results carry the actual `locale` of the question text, which can differ from the display language.
 - Mock quiz data in `src/mocks/handlers/quiz.ts`. Quiz endpoints in `apps/demo-api` are stubs, so build in mock mode first.
 
+Baseline of unmodified open-quri (commit 4ee8b6a, mock mode, December 27, 2026). This is mock data, not production content:
+
+- Quiz questions available per language, out of 13: Japanese 12, English 12, Arabic 1, Spanish 0, French 0, Hindi 0. Only 2 questions have an explanation, in Japanese and English only.
+- With Spanish set, the interface is Spanish but the questions are English or Japanese, with no visible language label.
+- An explanation is shown only in the question's language. The Arabic question loses its explanation although an English one exists.
+- A quiz always has 10 questions, and the correct answers appear only at the end. Results show a percentage per topic, even from 2 answers, and no next step.
+- Tests pass for all JavaScript packages and for chat-core, primitives and chat-presentation-adapters. The demo-api tests could not run: they download a tokenizer file from a host that was blocked.
+
 Features, in order:
 
 1. Short checks in the learner's language, with explanations in that language.

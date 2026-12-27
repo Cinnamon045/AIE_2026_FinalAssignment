@@ -1,20 +1,92 @@
 # CLAUDE.md
 
-This file gives Claude Code guidance for working in this repository.
+This file gives Claude Code guidance for the AIE 2026 final assignment.
 
 ## Project
 
-Build an open learner system for the AIE 2026 course: https://quri.omnicamp.us/courses/aie-2026
+Final assignment PJTg01: improve the multilingual learning experience of Quri, the course's learning support app, by developing on a fork of [open-quri](https://github.com/matsuolab/open-quri). Individual work.
 
-An open learner system keeps a model of what each learner knows and shows that model to the learner, so they can inspect it, question it and use it to decide what to study next.
+- Submission opens January 25, 2027. **Deadline: March 1, 2027, 03:00 UTC.** Starting early is allowed.
+- This file summarises brief version 1.0 (December 5, 2026). The brief may change and always wins over this file. Do not commit or reproduce the brief.
 
-Status: no application code, dependencies or tests exist yet.
+**This repository is not a fork of open-quri, so it cannot be the submission as it stands.** Do not build a separate app here. Application code goes in the fork, where open-quri's own `CLAUDE.md` and `.claude/skills` also apply. Its rule to write in Japanese is relaxed for this assignment: English is preferred.
 
-## Course
+## Proposed direction (project owner to confirm)
 
-AI Engineering 2026 Autumn, hosted on Quri, an "AI adaptive learning platform". The page requires sign-in; the details below come from screenshots supplied by the project owner.
+Theme 4, comprehension checks in the learner's language, extended with an open learner view: learners see what the checks say about their understanding of each topic, why, and what to study next, all in their display language.
 
-Lectures (6:00 PM, Mondays except Lecture 11; October to December 2026, then January 2027). "..." marks a title cut off in the screenshots; get the full title before showing it in the app.
+The brief has four themes and requires at least one: 1) interface, 2) materials and recordings, 3) AI chat, 4) comprehension checks. It does not ask for an open learner system; that is our approach to Theme 4, so the multilingual benefit must stay at the centre.
+
+What open-quri already has, to extend rather than rebuild:
+
+- Quiz screens in `apps/learning-app/src/components/screen/quiz` and `src/features/quiz`: yes/no questions with explanations, scores per topic and past sessions.
+- `src/features/recommendations`, and a contract that recommends from weak quiz topics.
+- Quiz results carry the actual `locale` of the question text, which can differ from the display language.
+- Mock quiz data in `src/mocks/handlers/quiz.ts`. Quiz endpoints in `apps/demo-api` are stubs, so build in mock mode first.
+
+Features, in order:
+
+1. Short checks in the learner's language, with explanations in that language.
+2. Clear labels for the language of each question and for machine translation, with the original one action away.
+3. Topic view: result per topic, how much evidence supports it, and the answers behind it.
+4. Learner input: rate their own confidence and flag an answer that was wrong because of the translation, not the concept.
+5. Next step: the topic to review, with the reason and a link to the material.
+
+## Required (submission is rejected without these)
+
+- M-1: Work on a fork of open-quri with a traceable commit history.
+- M-2: Explain the problem from the project owner's real experience of using Quri, plus the design. Ask for this experience; never invent it.
+- M-3: Works locally in mock mode or demo-api mode.
+- M-4: Verify the effect and show results (see Verification).
+- M-5: Existing tests and checks stay green; add tests for new features.
+- M-6: No secrets, `.env`, course-material index (`index.sqlite`), course materials or recordings in the repository.
+- M-7: "Final Assignment Work" section at the top of the root README: themes and work done, features, how to start and switch display language, main changes from open-quri, points to evaluate. Also list external libraries, APIs and data with their licences, and the reason for each added library.
+
+Deliverables: the public fork's URL (Apache License 2.0) and slides as PDF. Acceptance is based on the slides, so they alone must show it works: theme and reason, design, implementation with screenshots in at least two display languages, targets with rationale and results, remaining issues and ideas. Also cover how to measure the effect in production, and how anything simulated in mock mode would really be produced.
+
+Bonus: both modes work; real translation with quality, speed and cost; new UI text in all six languages; shared trial environment; cost estimate for 200,000 participants a year; demo video in the repository.
+
+## Technical rules
+
+- Do not replace the existing stack: React 19, TypeScript, Vite, TanStack Query, Zustand, Tailwind CSS, shadcn/ui and MSW; Python, FastAPI, uv, SQLite and pydantic-ai for the backend.
+- Supported languages come from `packages/contracts/locales/locales.json` (Japanese, English, Spanish, French, Arabic, Hindi). Never hard-code a language list.
+- UI text goes in `apps/learning-app/src/i18n/locales`. `ja.json` and `en.json` must have the same keys; aim to fill all six.
+- Arabic is right-to-left. Check it with mixed Arabic, English terms and code.
+- Never infer the content language from the display language; show the actual one.
+- Scores are computed by tested, deterministic code, not by an LLM. With no answers, show "not enough data", never 0%.
+- For real models, prefer Amazon Nova Micro/Lite on the course's AWS Bedrock. That environment is for running the system, not for coding tools.
+
+## Verification
+
+1. Set target levels before building, with a rationale from similar services, published studies or the usage scenario.
+2. Measure before and after under the same conditions, starting with a baseline of unmodified open-quri.
+3. Report real results, including misses with causes and next steps. Never invent results or trial feedback.
+
+Write or generate evaluation questions ourselves. Trials with other people need their consent and must collect no personal information.
+
+## Commands (in the open-quri fork)
+
+Needs Node.js 24 and pnpm 10; uv for the Python packages.
+
+```bash
+pnpm install
+pnpm dev:mock    # learning-app with mock data, no API key: http://localhost:5173
+pnpm test
+pnpm lint
+pnpm format
+```
+
+In each changed Python package:
+
+```bash
+uv sync --all-extras
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+```
+
+## Course reference
+
+AI Engineering 2026 Autumn: https://quri.omnicamp.us/courses/aie-2026 (sign-in required). Lectures are at 6:00 PM, on Mondays except Lecture 11. "..." marks a title cut off in the source screenshots.
 
 | # | Date | Title |
 |---|---|---|
@@ -32,58 +104,9 @@ Lectures (6:00 PM, Mondays except Lecture 11; October to December 2026, then Jan
 | 12 | 1/18 | Security and Privacy |
 | 13 | 1/25 | Additional Topics, Course Wrap-Up, and Final Assignment S... |
 
-Use these 13 lectures as the modules of the course map. The skills within each lecture and the prerequisites between them are not known yet: draft them only as proposals for the project owner to confirm.
+## Still needed from the project owner
 
-### Not yet confirmed
+- Confirmation of the theme, and their own experience of using Quri: display language and what was difficult
+- The final assignment guidelines, which hold the detailed evaluation criteria and any rules on AI coding tools
 
-- Lecture content and learning objectives
-- Required features and deliverables
-- Required or forbidden tools
-- Grading criteria, deadline and submission method
-
-Never invent course content or requirements. If something is missing, ask. The assignment brief wins over anything below.
-
-## UI reference
-
-Quri's course page, as a guide for layout:
-
-- Collapsible left sidebar: logo, "New chat", then "Enrolled courses" with the lectures nested under the course.
-- Centred main area: course title, an "Ask about this course..." box with attach and send buttons, then the lecture schedule as a list of rows (date, time, title), with an "Up next" badge on the next lecture.
-- Light, minimal style: white background with a faint dot grid and soft blue and peach gradients, rounded cards, thin borders, black round send button, Noto Sans JP font.
-
-For the open learner system, keep this layout and add mastery status to each lecture row, with a detail view showing the evidence behind it. Do not reuse Quri's name or logo as this project's own branding.
-
-## Core features
-
-Build in this order, and keep each step working before starting the next:
-
-1. **Course map**: modules, the skills each one teaches, and prerequisites between skills. Store it as data, not in UI code.
-2. **Evidence**: record each quiz answer or exercise result with learner, skill, result and time. Keep the history; do not overwrite it.
-3. **Learner model**: estimate mastery per skill from the evidence. Start with a simple rule that can be explained in one sentence.
-4. **Open view**: show the learner their mastery per skill, how confident the estimate is, and the evidence behind it.
-5. **Learner input**: let learners rate themselves or challenge an estimate. Store this separately from test evidence and show both.
-6. **Next steps**: recommend what to study next, with the reason shown.
-
-## Rules
-
-- Every mastery estimate must be traceable to its evidence. With no evidence, show "not enough data", never 0%.
-- Mastery is computed by tested, deterministic code. An LLM may write explanations or questions, but must not set scores.
-- Label AI-generated content, and ground it in course material.
-- Learners see only their own data. Collect the minimum, and let them export and delete it.
-- Do not rely on colour alone to show mastery. Support keyboard use and small screens.
-- Do not copy or scrape content behind the course login without permission.
-- Keep API keys in environment variables; never commit them or real learner data. Use made-up learners for demos and tests.
-
-## Definition of done
-
-- Tests cover the mastery calculation, including no evidence, conflicting evidence and repeated attempts.
-- The main flow works end to end: answer a question, see mastery change, see why, get a next step.
-- README explains how to run the project and how mastery is calculated.
-
-## Commands
-
-None yet. Add install, run, test and lint commands here once the stack is chosen.
-
-## Structure
-
-None yet. Keep course data, learner model logic and UI in separate folders, and list them here.
+Never invent requirements or course content. If something is missing, ask.

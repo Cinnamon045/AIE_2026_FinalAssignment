@@ -9,7 +9,7 @@ Final assignment PJTg01: improve the multilingual learning experience of Quri, t
 - Submission opens January 25, 2027. **Deadline: March 1, 2027, 03:00 UTC.** Starting early is allowed.
 - This file summarises brief version 1.0 (December 5, 2026). The brief may change and always wins over this file. Do not commit or reproduce the brief.
 
-**This repository is not a fork of open-quri, so it cannot be the submission as it stands.** Do not build a separate app here. Application code goes in the fork, where open-quri's own `CLAUDE.md` and `.claude/skills` also apply. Its rule to write in Japanese is relaxed for this assignment: English is preferred.
+**This repository is not a fork of open-quri and is not the submission.** Do not build a separate app here. Application code goes in the fork, [Cinnamon045/open-quri](https://github.com/Cinnamon045/open-quri), where open-quri's own `CLAUDE.md` and `.claude/skills` also apply. Its rule to write in Japanese is relaxed for this assignment: English is preferred.
 
 ## Direction (theme confirmed by the project owner)
 
@@ -50,6 +50,8 @@ For each lecture (one per week), generate a quiz from that lecture's content. Th
 4. **Progress dashboard**: progress per lecture and per topic, change over time, the answers behind each result, and the next topic to review with a link to its page.
    - Show "not enough data" below a minimum number of answers.
    - The learner can rate their confidence and flag "wrong because of the translation"; flagged answers are shown separately.
+
+Status (December 27, 2026): part 2 is done in mock mode on the fork's branch `claude/sleepy-shannon-6kf3mu`, with AI-written sample questions in ten languages that native speakers have not checked. Parts 1, 3 and 4 are not started.
 
 Mock mode shows the same flow with sample quizzes that we write ourselves, for screenshots and trials without a model.
 
@@ -129,7 +131,6 @@ AI Engineering 2026 Autumn: https://quri.omnicamp.us/courses/aie-2026 (sign-in r
 
 ## Still needed from the project owner
 
-- The fork of open-quri
 - The `index.sqlite` file given to participants, kept out of git
 - Access to the course's AWS Bedrock, or a decision to use another model
 - Their own experience of using Quri: display language and what was difficult

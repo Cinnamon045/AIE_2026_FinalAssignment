@@ -2,6 +2,47 @@
 
 This file gives Claude Code guidance for the AIE 2026 final assignment.
 
+## Rules
+
+- Always ask at least three clarifying questions before starting any complex task.
+- Always present a plan before execution.
+- Never make assumptions when important information is missing.
+- Keep outputs concise and relevant.
+- Do not add filler content to increase length.
+- Stay within requested word counts and formats.
+- Use practical examples whenever possible.
+- When multiple approaches exist, explain the tradeoffs.
+- If uncertain, ask before proceeding.
+- Review outputs before final delivery.
+
+## Folder Structure
+
+These folders are in this repository, not in the open-quri fork.
+
+- `/workflows`: Contains workflow instructions, agent definitions, and process documents.
+- `/outputs`: Contains completed work and generated deliverables.
+- `/resources`: Contains reference material, source documents, examples, and research.
+- `/drafts`: Contains work in progress and temporary files.
+- `/templates`: Contains reusable templates and frameworks.
+
+## Agent Behavior
+
+Before starting any task:
+
+1. Understand the objective.
+2. Ask clarifying questions if needed.
+3. Create a plan.
+4. Execute step by step.
+5. Review the output.
+6. Improve weak areas.
+7. Deliver the final result.
+
+Never skip planning for complex tasks.
+
+Never prioritize speed over quality.
+
+Always optimize for usefulness and accuracy.
+
 ## Project
 
 Final assignment PJTg01: improve the multilingual learning experience of Quri, the course's learning support app, by developing on a fork of [open-quri](https://github.com/matsuolab/open-quri). Individual work.

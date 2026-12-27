@@ -6,7 +6,13 @@ This file holds the essentials. **Read [CLAUDE.md](CLAUDE.md) before you start**
 
 ## Goal
 
-Improve the multilingual learning experience of Quri, a learning support app. Learners take a quiz on each lecture in a language they choose, then see their progress, the answers behind it and what to study next.
+Create an open learner model that students can use to gauge their own competency and knowledge. It is built into Quri, a learning support app, and improves its multilingual learning experience: students take a quiz on each lecture in a language they choose, then see their progress, the answers behind it and what to study next.
+
+How it works:
+
+1. The AI model, Amazon Nova Lite on AWS (free tier, not yet confirmed), generates the quizzes from the lecture content.
+2. The same model checks each question against its lecture page before students see it.
+3. Tested code marks the students' answers and updates the dashboard dedicated to their learning progress after every quiz.
 
 Deadline: March 1, 2027, 03:00 UTC.
 
@@ -37,7 +43,7 @@ Keep outputs concise, use practical examples, and put quality before speed.
 - Commit secrets, `.env`, `index.sqlite`, course materials, recordings, the assignment brief, or quizzes generated from course materials. Both repositories are public.
 - Invent requirements, course content, test results, trial feedback or the project owner's experience. Ask instead.
 - Replace the existing open-quri technology stack.
-- Let a language model calculate a learner's score. Scores come from tested code.
+- Let a language model mark answers or calculate a learner's score. Tested code does both.
 - Push to `main` or merge a pull request unless the project owner asks.
 
 ## Before you say it is done

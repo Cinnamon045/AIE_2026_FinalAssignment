@@ -92,6 +92,7 @@ For each lecture (one per week), generate a quiz from that lecture's content. Th
    - Source: the lecture's text blocks in `index.sqlite`, which carry page numbers.
    - Generate once per lecture, save the result, then translate it. Every language gets the same questions, so results are comparable and cost does not grow with each attempt.
    - Each question stores its topic, correct answer, explanation and source page. Reject any question without a valid source page.
+   - The model then checks each question against its source page before learners see it. It does not mark answers: tested code does that and updates the dashboard after every quiz.
    - The learner can report a bad question or translation.
 2. **Quiz language choice**, on the quiz start screen.
    - Separate from the display language, which is the default.
@@ -138,7 +139,7 @@ Bonus: both modes work; real translation with quality, speed and cost; new UI te
 - Arabic is right-to-left. Check it with mixed Arabic, English terms and code.
 - Never infer the content language from the display language; show the actual one.
 - Scores are computed by tested, deterministic code, not by an LLM. With no answers, show "not enough data", never 0%.
-- For real models, prefer Amazon Nova Micro/Lite on the course's AWS Bedrock. That environment is for running the system, not for coding tools.
+- Use Amazon Nova Lite on AWS Bedrock to generate and check quizzes (chosen by the project owner). That environment is for running the system, not for coding tools.
 
 ## Verification
 
@@ -191,7 +192,7 @@ AI Engineering 2026 Autumn: https://quri.omnicamp.us/courses/aie-2026 (sign-in r
 ## Still needed from the project owner
 
 - The `index.sqlite` file given to participants, kept out of git
-- Access to the course's AWS Bedrock, or a decision to use another model
+- Access to Amazon Nova Lite on AWS Bedrock, and confirmation that a free tier covers it
 - Their own experience of using Quri: display language and what was difficult
 - The final assignment guidelines, which hold the detailed evaluation criteria and any rules on AI coding tools
 

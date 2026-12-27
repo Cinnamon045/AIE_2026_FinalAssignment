@@ -11,7 +11,7 @@ Final assignment PJTg01: improve the multilingual learning experience of Quri, t
 
 **This repository is not a fork of open-quri, so it cannot be the submission as it stands.** Do not build a separate app here. Application code goes in the fork, where open-quri's own `CLAUDE.md` and `.claude/skills` also apply. Its rule to write in Japanese is relaxed for this assignment: English is preferred.
 
-## Proposed direction (project owner to confirm)
+## Direction (theme confirmed by the project owner)
 
 Theme 4, comprehension checks in the learner's language, extended with an open learner view: learners see what the checks say about their understanding of each topic, why, and what to study next, all in their display language.
 
@@ -106,7 +106,8 @@ AI Engineering 2026 Autumn: https://quri.omnicamp.us/courses/aie-2026 (sign-in r
 
 ## Still needed from the project owner
 
-- Confirmation of the theme, and their own experience of using Quri: display language and what was difficult
+- The fork of open-quri
+- Their own experience of using Quri: display language and what was difficult
 - The final assignment guidelines, which hold the detailed evaluation criteria and any rules on AI coding tools
 
 Never invent requirements or course content. If something is missing, ask.

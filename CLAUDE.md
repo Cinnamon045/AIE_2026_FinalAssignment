@@ -51,7 +51,14 @@ For each lecture (one per week), generate a quiz from that lecture's content. Th
    - Show "not enough data" below a minimum number of answers.
    - The learner can rate their confidence and flag "wrong because of the translation"; flagged answers are shown separately.
 
-Status (December 27, 2026): part 2 is done in mock mode on the fork's branch `claude/sleepy-shannon-6kf3mu`, with AI-written sample questions in ten languages that native speakers have not checked. Parts 1, 3 and 4 are not started.
+Status (December 27, 2026), on the fork's branch `claude/sleepy-shannon-6kf3mu`:
+
+- Part 1: not started.
+- Part 2: done in mock mode, with AI-written sample questions in ten languages that native speakers have not checked.
+- Parts 3 and 4: done in mock mode, at `/courses/<course>/progress`. The scoring rules are in `src/features/progress/learnerModel.ts`: the latest answer to each question counts, a result needs 3 questions, below 60% needs review and 80% or more is strong. These limits are our own choice and still need a rationale for the slides.
+  - The next step links to the lecture, not to a page, because the sample questions have no source page.
+  - Every lecture shares the same 13 sample questions, so an answer in one lecture can replace the same question from another.
+  - `demo-api` returns an empty record until part 1 exists.
 
 Mock mode shows the same flow with sample quizzes that we write ourselves, for screenshots and trials without a model.
 

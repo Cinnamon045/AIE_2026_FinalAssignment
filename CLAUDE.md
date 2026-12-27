@@ -12,7 +12,7 @@ Status: no application code, dependencies or tests exist yet.
 
 ## Course requirements
 
-NOT YET CONFIRMED: the course page has not been read. Before building, fill in from the page or the assignment brief:
+NOT YET CONFIRMED. The course is hosted on Quri, which describes itself as an "AI adaptive learning platform". The course page requires sign-in, so its content must be supplied by the project owner. Before building, fill in:
 
 - Modules, lessons and learning objectives
 - Required features and deliverables

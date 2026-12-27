@@ -2,6 +2,19 @@
 
 This file gives Claude Code guidance for the AIE 2026 final assignment.
 
+## Rules
+
+- Always ask at least three clarifying questions before starting any complex task.
+- Always present a plan before execution.
+- Never make assumptions when important information is missing.
+- Keep outputs concise and relevant.
+- Do not add filler content to increase length.
+- Stay within requested word counts and formats.
+- Use practical examples whenever possible.
+- When multiple approaches exist, explain the tradeoffs.
+- If uncertain, ask before proceeding.
+- Review outputs before final delivery.
+
 ## Project
 
 Final assignment PJTg01: improve the multilingual learning experience of Quri, the course's learning support app, by developing on a fork of [open-quri](https://github.com/matsuolab/open-quri). Individual work.

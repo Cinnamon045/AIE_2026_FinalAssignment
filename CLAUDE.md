@@ -37,6 +37,12 @@ Before starting any task:
 6. Improve weak areas.
 7. Deliver the final result.
 
+Never skip planning for complex tasks.
+
+Never prioritize speed over quality.
+
+Always optimize for usefulness and accuracy.
+
 ## Project
 
 Final assignment PJTg01: improve the multilingual learning experience of Quri, the course's learning support app, by developing on a fork of [open-quri](https://github.com/matsuolab/open-quri). Individual work.

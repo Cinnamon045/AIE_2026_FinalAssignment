@@ -15,6 +15,17 @@ This file gives Claude Code guidance for the AIE 2026 final assignment.
 - If uncertain, ask before proceeding.
 - Review outputs before final delivery.
 
+## Core Workflow Rules
+
+- **Always present a written plan and wait for approval before beginning any multi-step task.**
+
+## General Guidelines
+
+- Keep responses concise and focused on the task at hand.
+- Use Markdown formatting for any structured output unless otherwise specified.
+- Ask clarifying questions before proceeding if a request is ambiguous.
+- Do not make assumptions about scope — confirm boundaries before acting.
+
 ## Folder Structure
 
 These folders are in this repository, not in the open-quri fork.

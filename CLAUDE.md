@@ -88,7 +88,7 @@ Baseline of unmodified open-quri (commit 4ee8b6a, mock mode, December 27, 2026).
 
 For each lecture (one per week), generate a quiz from that lecture's content. The learner picks the quiz language. Results are recorded in an open learner model, shown as a dashboard of learning progress.
 
-1. **Quiz generation**, in `apps/demo-api`, replacing the quiz stubs there.
+1. **Quiz generation**, in `apps/demo-api`.
    - Source: the lecture's text blocks in `index.sqlite`, which carry page numbers.
    - Generate once per lecture, save the result, then translate it. Every language gets the same questions, so results are comparable and cost does not grow with each attempt.
    - Each question stores its topic, correct answer, explanation and source page. Reject any question without a valid source page.
@@ -106,12 +106,15 @@ For each lecture (one per week), generate a quiz from that lecture's content. Th
 
 Status (December 27, 2026), on the fork's branch `claude/sleepy-shannon-6kf3mu`:
 
-- Part 1: not started.
+- Part 1: built and tested with a stand-in model and made-up lectures. Not yet run with Amazon Nova Lite or the real `index.sqlite`, so question and translation quality are unknown.
+  - `apps/demo-api/scripts/quizzes.py generate` makes 15 yes/no questions per lecture, with at most 3 topics, and saves them in `data/quiz.sqlite` (git-ignored). How to run it is in `apps/demo-api/README.md`.
+  - Targets: every question has a valid page, and at least 27 of 30 sampled questions are correct. `quizzes.py sample --count 30` prints the sample for the project owner to check. The slides need a rationale for these targets.
+  - Added library: `boto3` (Apache License 2.0), which connects to AWS Bedrock.
 - Part 2: done in mock mode, with AI-written sample questions in ten languages that native speakers have not checked.
-- Parts 3 and 4: done in mock mode, at `/courses/<course>/progress`. The scoring rules are in `src/features/progress/learnerModel.ts`: the latest answer to each question counts, a result needs 3 questions, below 60% needs review and 80% or more is strong. These limits are our own choice and still need a rationale for the slides.
-  - The next step links to the lecture, not to a page, because the sample questions have no source page.
-  - Every lecture shares the same 13 sample questions, so an answer in one lecture can replace the same question from another.
-  - `demo-api` returns an empty record until part 1 exists.
+- Parts 3 and 4: done in mock mode and demo-api mode, at `/courses/<course>/progress`. The scoring rules are in `src/features/progress/learnerModel.ts`: the latest answer to each question counts, a result needs 3 questions, below 60% needs review and 80% or more is strong. These limits are our own choice and still need a rationale for the slides.
+  - The next step opens the source page. In mock mode the page is only a placeholder, because the sample questions come from no real slide.
+  - In mock mode, every lecture shares the same 13 sample questions, so an answer in one lecture can replace the same question from another.
+  - `demo-api` offers only Japanese and English as display languages; quizzes work in all ten languages.
 
 Mock mode shows the same flow with sample quizzes that we write ourselves, for screenshots and trials without a model.
 

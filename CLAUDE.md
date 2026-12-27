@@ -22,7 +22,7 @@ What open-quri already has, to extend rather than rebuild:
 - Quiz screens in `apps/learning-app/src/components/screen/quiz` and `src/features/quiz`: yes/no questions with explanations, scores per topic and past sessions.
 - `src/features/recommendations`, and a contract that recommends from weak quiz topics.
 - Quiz results carry the actual `locale` of the question text, which can differ from the display language.
-- Mock quiz data in `src/mocks/handlers/quiz.ts`. Quiz endpoints in `apps/demo-api` are stubs, so build in mock mode first.
+- Mock quiz data in `src/mocks/handlers/quiz.ts`. Quiz endpoints in `apps/demo-api` are stubs.
 
 Baseline of unmodified open-quri (commit 4ee8b6a, mock mode, December 27, 2026). This is mock data, not production content:
 
@@ -32,13 +32,28 @@ Baseline of unmodified open-quri (commit 4ee8b6a, mock mode, December 27, 2026).
 - A quiz always has 10 questions, and the correct answers appear only at the end. Results show a percentage per topic, even from 2 answers, and no next step.
 - Tests pass for all JavaScript packages and for chat-core, primitives and chat-presentation-adapters. The demo-api tests could not run: they download a tokenizer file from a host that was blocked.
 
-Features, in order:
+## What to build (requested by the project owner)
 
-1. Short checks in the learner's language, with explanations in that language.
-2. Clear labels for the language of each question and for machine translation, with the original one action away.
-3. Topic view: result per topic, how much evidence supports it, and the answers behind it.
-4. Learner input: rate their own confidence and flag an answer that was wrong because of the translation, not the concept.
-5. Next step: the topic to review, with the reason and a link to the material.
+For each lecture (one per week), generate a quiz from that lecture's content. The learner picks the quiz language. Results are recorded in an open learner model, shown as a dashboard of learning progress.
+
+1. **Quiz generation**, in `apps/demo-api`, replacing the quiz stubs there.
+   - Source: the lecture's text blocks in `index.sqlite`, which carry page numbers.
+   - Generate once per lecture, save the result, then translate it. Every language gets the same questions, so results are comparable and cost does not grow with each attempt.
+   - Each question stores its topic, correct answer, explanation and source page. Reject any question without a valid source page.
+   - The learner can report a bad question or translation.
+2. **Quiz language choice**, on the quiz start screen.
+   - Separate from the display language, which is the default.
+   - Languages: the six in the locale master (Japanese, English, Spanish, French, Arabic, Hindi) plus Chinese (`zh`, Simplified), Korean, Portuguese and German.
+   - Add new ones to `locales.json` with `has_ui_dictionary: false`, so they work for quizzes without translating the whole interface. Check that this does not add them to the display language menu.
+   - Label machine translation, with the original one action away. If a translation is missing, say so; never switch language silently.
+3. **Learner model**: keep every answer with lecture, topic, quiz language, result and time. Results from all languages count towards the same topic, because the model measures the concept, not the language.
+4. **Progress dashboard**: progress per lecture and per topic, change over time, the answers behind each result, and the next topic to review with a link to its page.
+   - Show "not enough data" below a minimum number of answers.
+   - The learner can rate their confidence and flag "wrong because of the translation"; flagged answers are shown separately.
+
+Mock mode shows the same flow with sample quizzes that we write ourselves, for screenshots and trials without a model.
+
+Never commit `index.sqlite` or quizzes generated from the course materials. The brief does not say whether such quizzes may be published, so treat them as course materials unless the course staff say otherwise.
 
 ## Required (submission is rejected without these)
 
@@ -115,6 +130,8 @@ AI Engineering 2026 Autumn: https://quri.omnicamp.us/courses/aie-2026 (sign-in r
 ## Still needed from the project owner
 
 - The fork of open-quri
+- The `index.sqlite` file given to participants, kept out of git
+- Access to the course's AWS Bedrock, or a decision to use another model
 - Their own experience of using Quri: display language and what was difficult
 - The final assignment guidelines, which hold the detailed evaluation criteria and any rules on AI coding tools
 
